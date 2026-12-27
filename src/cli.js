@@ -1,12 +1,9 @@
 #!/usr/bin/env node
 import { writeFileSync } from "node:fs"
 import { parseArgs } from "node:util"
-import {
-  createThemeTypingsInterface,
-  type TypingsTemplate,
-} from "./create-theme-typings-interface.ts"
-import { loadTheme } from "./load-theme.ts"
-import { resolveOutputPath } from "./resolve-output-path.ts"
+import { createThemeTypingsInterface } from "./create-theme-typings-interface.js"
+import { loadTheme } from "./load-theme.js"
+import { resolveOutputPath } from "./resolve-output-path.js"
 
 const usage = `Usage: chakra-cli tokens [options] <source>
 
@@ -25,8 +22,7 @@ Example:
   $ chakra-cli tokens theme.ts
 `
 
-const isTemplate = (value: string): value is TypingsTemplate =>
-  value === "default" || value === "augmentation"
+const isTemplate = (value) => value === "default" || value === "augmentation"
 
 function parse() {
   const { values, positionals } = parseArgs({
@@ -54,11 +50,11 @@ function parse() {
 }
 
 async function main() {
-  let options: ReturnType<typeof parse>
+  let options
   try {
     options = parse()
   } catch (error) {
-    throw new Error(`${(error as Error).message}\n\n${usage}`)
+    throw new Error(`${error.message}\n\n${usage}`)
   }
 
   if (!options) {

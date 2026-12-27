@@ -3,7 +3,7 @@ import { describe, it } from "node:test"
 import {
   extractPropertyPaths,
   printUnionMap,
-} from "./extract-property-paths.ts"
+} from "./extract-property-paths.js"
 
 describe("Extract Property Paths", () => {
   const target = {

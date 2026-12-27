@@ -1,12 +1,9 @@
-import { isObject } from "./is-object.ts"
+import { isObject } from "./is-object.js"
 
 /**
  * Extract textStyles keys
  */
-export function extractPropertyKeys(
-  theme: Record<string, unknown>,
-  themePropertyName: string,
-) {
+export function extractPropertyKeys(theme, themePropertyName) {
   const themeProperty = theme[themePropertyName]
   if (!isObject(themeProperty)) {
     return []

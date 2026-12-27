@@ -1,17 +1,11 @@
-import { isObject } from "./is-object.ts"
+import { isObject } from "./is-object.js"
 
-const hasSemanticTokens = (
-  theme: Record<string, unknown>,
-): theme is Record<"semanticTokens", Record<string, unknown>> =>
-  isObject(theme.semanticTokens)
+const hasSemanticTokens = (theme) => isObject(theme.semanticTokens)
 
 /**
  * Extract Semantic Token keys
  */
-export function extractSemanticTokenKeys(
-  theme: Record<string, unknown>,
-  themePropertyName: string,
-) {
+export function extractSemanticTokenKeys(theme, themePropertyName) {
   if (!hasSemanticTokens(theme)) {
     return []
   }
@@ -29,9 +23,7 @@ export function extractSemanticTokenKeys(
  * TODO: This is a temporary solution to flatten semantic tokens.
  * We should use the same flatten function as in `packages/core/styled-system/src/create-theme-vars/flatten-tokens.ts`
  */
-function flattenSemanticTokens<Value = any>(
-  target: Record<string, Value> | undefined | null,
-) {
+function flattenSemanticTokens(target) {
   if (!isObject(target) && !Array.isArray(target)) {
     return target
   }
@@ -50,5 +42,5 @@ function flattenSemanticTokens<Value = any>(
     }
 
     return result
-  }, {} as any)
+  }, {})
 }

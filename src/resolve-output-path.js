@@ -14,7 +14,7 @@ const themeTypings = path.join(
  * Resolve the given path, or find the typings file to overwrite in the nearest
  * installed @chakra-ui/styled-system, looking upwards from the current directory
  */
-export function resolveOutputPath(out?: string, cwd = process.cwd()): string {
+export function resolveOutputPath(out, cwd = process.cwd()) {
   if (out) return path.resolve(cwd, out)
 
   for (let dir = cwd; ; dir = path.dirname(dir)) {

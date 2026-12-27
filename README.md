@@ -44,14 +44,15 @@ install:
   checked first.
 - There is no banner, spinner or update notice.
 - There is no JavaScript API, only the command.
+- It needs Node 26 or later.
 
 ## Development
 
-Needs Node 22.18 or later, and pnpm.
+Needs Node 26 or later, and pnpm. The source is plain JavaScript, so there is no
+build step.
 
 ```sh
 pnpm install
-pnpm typecheck
 pnpm test
 ```
 

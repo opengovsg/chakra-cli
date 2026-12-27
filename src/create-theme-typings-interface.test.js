@@ -1,13 +1,13 @@
 import assert from "node:assert/strict"
 import { describe, it } from "node:test"
-import { createThemeTypingsInterface } from "./create-theme-typings-interface.ts"
+import { createThemeTypingsInterface } from "./create-theme-typings-interface.js"
 
 const defaultRecord = {
   sm: "",
   md: "",
 }
 
-const smallTheme: Record<string, unknown> = {
+const smallTheme = {
   conditions: {
     open: '[data-state="open"]',
     closed: '[data-state="closed"]',
@@ -79,7 +79,7 @@ const smallTheme: Record<string, unknown> = {
   config: {},
 }
 
-const line = (typings: string, key: string) =>
+const line = (typings, key) =>
   typings
     .split("\n")
     .map((l) => l.trim())

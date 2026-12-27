@@ -1,6 +1,6 @@
 import assert from "node:assert/strict"
 import { describe, it } from "node:test"
-import { extractSemanticTokenKeys } from "./extract-semantic-token-keys.ts"
+import { extractSemanticTokenKeys } from "./extract-semantic-token-keys.js"
 
 describe("Extract Semantic Token Keys", () => {
   it("should extract semantic token keys from the given property", () => {

@@ -6,17 +6,17 @@ import path from "node:path"
 import { after, before, describe, it } from "node:test"
 import { fileURLToPath } from "node:url"
 
-const bin = fileURLToPath(new URL("../dist/cli.js", import.meta.url))
-let dir: string
+const bin = fileURLToPath(new URL("./cli.js", import.meta.url))
+let dir
 
-const write = (file: string, content: string) => {
+const write = (file, content) => {
   const target = path.join(dir, file)
   fs.mkdirSync(path.dirname(target), { recursive: true })
   fs.writeFileSync(target, content)
   return target
 }
-const read = (file: string) => fs.readFileSync(path.join(dir, file), "utf8")
-const run = (args: string[], cwd = dir) =>
+const read = (file) => fs.readFileSync(path.join(dir, file), "utf8")
+const run = (args, cwd = dir) =>
   spawnSync(process.execPath, [bin, ...args], { cwd, encoding: "utf8" })
 
 describe("chakra-cli", () => {
@@ -81,7 +81,7 @@ describe("chakra-cli", () => {
   })
 
   it("fails with a message and writes nothing", () => {
-    const cases: [string[], RegExp][] = [
+    const cases = [
       [[], /Expected `tokens`/],
       [["tokens"], /Expected `tokens`/],
       [["tokens", "theme.ts", "extra"], /Expected `tokens`/],

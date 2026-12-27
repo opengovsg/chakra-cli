@@ -1,6 +1,4 @@
-type Dict<T = any> = Record<string, T>
-
-export function isObject(value: any): value is Dict {
+export function isObject(value) {
   const type = typeof value
   return (
     value != null &&

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict"
 import { describe, it } from "node:test"
-import { extractPropertyKeys } from "./extract-property-keys.ts"
+import { extractPropertyKeys } from "./extract-property-keys.js"
 
 describe("Extract Property Keys", () => {
   it("should extract top-level keys from the given property", () => {

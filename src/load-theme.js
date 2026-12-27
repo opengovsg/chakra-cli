@@ -7,9 +7,7 @@ import { compileFunction, constants } from "node:vm"
  * Bundle a theme file with esbuild, so that TypeScript and ESM imports work,
  * then evaluate the bundle and return the theme it exports.
  */
-export async function loadTheme(
-  source: string,
-): Promise<Record<string, unknown>> {
+export async function loadTheme(source) {
   const file = path.resolve(source)
 
   const { outputFiles } = await build({
@@ -31,7 +29,7 @@ export async function loadTheme(
     },
   )
 
-  const module = { exports: {} as any }
+  const module = { exports: {} }
   evaluate(
     module,
     module.exports,

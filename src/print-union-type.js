@@ -1,8 +1,8 @@
 const AutoCompleteStringType = "(string & {})"
 
-const wrapWithQuotes = (value: unknown) => `"${value}"`
+const wrapWithQuotes = (value) => `"${value}"`
 
-export function printUnionType(values: string[], strict = false) {
+export function printUnionType(values, strict = false) {
   if (!values.length) {
     return strict ? "never" : AutoCompleteStringType
   }

@@ -1,12 +1,7 @@
-import { isObject } from "./is-object.ts"
-import { printUnionMap } from "./extract-property-paths.ts"
+import { isObject } from "./is-object.js"
+import { printUnionMap } from "./extract-property-paths.js"
 
-interface ComponentType extends Record<string, string[]> {
-  sizes: string[]
-  variants: string[]
-}
-
-export function extractComponentTypes(theme: Record<string, unknown>) {
+export function extractComponentTypes(theme) {
   const components = theme.components
   if (!isObject(components)) {
     return {}
@@ -23,18 +18,15 @@ export function extractComponentTypes(theme: Record<string, unknown>) {
 
       return allDefs
     },
-    {} as Record<string, ComponentType>,
+    {},
   )
 }
 
-function esc(name: string) {
+function esc(name) {
   return name.match(/^[a-zA-Z0-9\-_]+$/) ? name : `"${name}"`
 }
 
-export function printComponentTypes(
-  componentTypes: Record<string, ComponentType>,
-  strict = false,
-) {
+export function printComponentTypes(componentTypes, strict = false) {
   const types = Object.entries(componentTypes)
     .map(
       ([componentName, unions]) =>

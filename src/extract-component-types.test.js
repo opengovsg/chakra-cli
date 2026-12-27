@@ -1,6 +1,6 @@
 import assert from "node:assert/strict"
 import { describe, it } from "node:test"
-import { extractComponentTypes } from "./extract-component-types.ts"
+import { extractComponentTypes } from "./extract-component-types.js"
 
 describe("Extract Component Types", () => {
   it("should extract all component types", () => {

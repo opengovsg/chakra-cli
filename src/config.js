@@ -1,6 +1,10 @@
-import type { ThemeKeyOptions } from "./create-theme-typings-interface.ts"
-
-export const themeKeyConfiguration: ThemeKeyOptions[] = [
+/**
+ * Theme keys to generate types for
+ * - maxScanDepth: how many levels to read, e.g. `gray.500` is 2 (default: 3)
+ * - filter: which extracted values to keep
+ * - flatMap: maps each extracted value to one or more values
+ */
+export const themeKeyConfiguration = [
   { key: "blur" },
   { key: "borders" },
   { key: "borderStyles" },

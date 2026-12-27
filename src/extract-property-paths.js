@@ -1,14 +1,11 @@
-import { isObject } from "./is-object.ts"
-import { printUnionType } from "./print-union-type.ts"
+import { isObject } from "./is-object.js"
+import { printUnionType } from "./print-union-type.js"
 
 /**
  * @example
  * { colors: ['red.500', 'green.500'] } => `colors: "red.500" | "green.500"`
  */
-export function printUnionMap(
-  unions: Record<string, string[]>,
-  strict: boolean | ((targetKey: string) => boolean) = false,
-) {
+export function printUnionMap(unions, strict = false) {
   return Object.entries(unions)
     .sort(([a], [b]) => a.localeCompare(b))
     .map(([targetKey, union]) => {
@@ -21,7 +18,7 @@ export function printUnionMap(
 /**
  * Extract recursively all property paths with a max depth
  */
-export function extractPropertyPaths(target: unknown, maxDepth = 3) {
+export function extractPropertyPaths(target, maxDepth = 3) {
   if ((!isObject(target) && !Array.isArray(target)) || !maxDepth) {
     return []
   }
@@ -38,5 +35,5 @@ export function extractPropertyPaths(target: unknown, maxDepth = 3) {
     }
 
     return allPropertyPaths
-  }, [] as string[])
+  }, [])
 }

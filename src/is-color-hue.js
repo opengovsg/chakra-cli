@@ -1,4 +1,4 @@
-import { isObject } from "./is-object.ts"
+import { isObject } from "./is-object.js"
 
 const colorHueKeys = [
   "50",
@@ -13,7 +13,7 @@ const colorHueKeys = [
   "900",
 ]
 
-export function isColorHue(value: unknown): boolean {
+export function isColorHue(value) {
   if (!isObject(value)) return false
   const keys = Object.keys(value)
   return colorHueKeys.every((key) => keys.includes(key))

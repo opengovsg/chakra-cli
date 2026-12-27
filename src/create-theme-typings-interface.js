@@ -1,58 +1,18 @@
-import { themeKeyConfiguration } from "./config.ts"
-import { extractColorSchemeTypes } from "./extract-color-schemes.ts"
+import { themeKeyConfiguration } from "./config.js"
+import { extractColorSchemeTypes } from "./extract-color-schemes.js"
 import {
   extractComponentTypes,
   printComponentTypes,
-} from "./extract-component-types.ts"
-import { extractPropertyKeys } from "./extract-property-keys.ts"
+} from "./extract-component-types.js"
+import { extractPropertyKeys } from "./extract-property-keys.js"
 import {
   extractPropertyPaths,
   printUnionMap,
-} from "./extract-property-paths.ts"
-import { extractSemanticTokenKeys } from "./extract-semantic-token-keys.ts"
-import { isObject } from "./is-object.ts"
+} from "./extract-property-paths.js"
+import { extractSemanticTokenKeys } from "./extract-semantic-token-keys.js"
+import { isObject } from "./is-object.js"
 
-export interface ThemeKeyOptions {
-  /**
-   * Property key in the theme object
-   * @example colors
-   */
-  key: string
-  /**
-   * Maximum extraction level
-   * @example
-   * union: gray.500
-   * level: 1---|2--|
-   * @default 3
-   */
-  maxScanDepth?: number
-  /**
-   * Pass a function to filter extracted values
-   * @example
-   * Exclude numeric index values from `breakpoints`
-   * @default () => true
-   */
-  filter?: (value: string) => boolean
-
-  /**
-   * Pass a function to flatMap extracted values
-   * @default value => value
-   */
-  flatMap?: (value: string) => string | string[]
-}
-
-export type TypingsTemplate = "default" | "augmentation"
-
-export interface CreateThemeTypingsInterfaceOptions {
-  strictComponentTypes?: boolean
-  strictTokenTypes?: boolean
-  template?: TypingsTemplate
-}
-
-function applyThemeTypingTemplate(
-  typingContent: string,
-  template: TypingsTemplate,
-) {
+function applyThemeTypingTemplate(typingContent, template) {
   switch (template) {
     case "augmentation":
       return `// regenerate by running
@@ -77,12 +37,12 @@ export interface ThemeTypings extends BaseThemeTypings {
 }
 
 export function createThemeTypingsInterface(
-  theme: Record<string, unknown>,
+  theme,
   {
     strictComponentTypes = false,
     strictTokenTypes = false,
     template = "default",
-  }: CreateThemeTypingsInterfaceOptions = {},
+  } = {},
 ) {
   const unions = themeKeyConfiguration.reduce(
     (
@@ -109,7 +69,7 @@ export function createThemeTypingsInterface(
 
       return allUnions
     },
-    {} as Record<string, string[]>,
+    {},
   )
 
   const textStyles = extractPropertyKeys(theme, "textStyles")

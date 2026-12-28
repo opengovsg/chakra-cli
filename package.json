@@ -4,6 +4,10 @@
   "description": "Generate Chakra UI v2 theme typings, with esbuild as the only dependency",
   "license": "MIT",
   "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/opengovsg/chakra-cli.git"
+  },
   "bin": {
     "chakra-cli": "src/cli.js"
   },
